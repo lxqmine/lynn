@@ -1,0 +1,15 @@
+{
+  "project": {"root": "", "lang": "python", "modules": [], "files": []},
+  "module": {
+    "id": "mvf.core.contracts",
+    "path": "src/mvf/core/contracts.py",
+    "lines": 156,
+    "imports": [{"target": "mvf.core.clock", "names": ["TradingCalendar"], "lineno": 12, "kind": "absolute|relative|dynamic"}],
+    "defs": [{"name": "PITPoint", "kind": "class", "lineno": 20, "bases": [], "decorators": ["dataclass"]}],
+    "assigns": [{"name": "TRADING_DAYS_PER_YEAR", "lineno": 8, "value_kind": "literal", "value": "244"}],
+    "strings": [{"text": "cn-north-1", "lineno": 41, "context": "or-default"}],
+    "comments": [{"text": "隐式依赖: subprocess", "lineno": 33}]
+  },
+  "edges": [{"from": "mvf.cli.main", "to": "mvf.core.contracts", "kind": "import", "lineno": 9}],
+  "facts_version": "1"
+}

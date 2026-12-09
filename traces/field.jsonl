@@ -1,0 +1,3 @@
+{"t":"2026-12-09T20:52:00","project":"mvf","base":"F:\\workspace\\syne3\\mvf","version":"v1 首扫","findings":16,"true":7,"false":9,"note":"9 条误报：8 个包的 __init__.py 被判孤岛、tests.run_selftest 被判扇出离群+上帝模块。根因：island 未排除包/入口/测试，fanout 未排除测试"}
+{"t":"2026-12-09T20:54:00","project":"mvf","base":"F:\\workspace\\syne3\\mvf","version":"v1.1 加排除项","findings":8,"true":6,"false":2,"note":"island texts.features / texts.store 两条误报。根因：facts 把包 __init__ 里的相对导入基准算高一层（mid 去掉最后一段），包内模块全成孤岛"}
+{"t":"2026-12-09T21:02:00","project":"mvf","base":"F:\\workspace\\syne3\\mvf","version":"v1.2 修相对导入","findings":5,"true":5,"false":0,"note":"cli.main 扇出 26 + 上帝模块（跨 9 包）、pipeline.daily 扇出 8（刚过阈值，薄壳装配，轻）、pipeline.steps 扇出 8、BacktestResult 撞名（backtest.engine 与 lifecycle.spec 字段不同）。全部人工核对过"}

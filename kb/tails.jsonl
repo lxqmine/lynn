@@ -1,0 +1,8 @@
+{"signal": "prev_close_snapshot", "day": "2026-11-30", "seen": 1, "hits": 1, "notes": ["syn/engine.py 目标仓位滞后一期消费时复制了同一份快照"]}
+{"signal": "prev_close_snapshot", "day": "2026-12-08", "seen": 2, "hits": 2, "notes": ["mvf/data/synthetic.py 动量项恒为 0：prev_close 在循环末尾才复制", "同一形态在另一份合成代码里复现"]}
+{"signal": "prev_close_snapshot", "day": "2026-12-09", "seen": 1, "hits": 1, "notes": ["改成 prev1/prev2 两代收盘价后 IC 从 0.0396 升到 0.0466"]}
+{"signal": "rel_base_in_pkg", "day": "2026-12-08", "seen": 2, "hits": 2, "notes": ["facts.py 把 __init__ 的相对导入基准算高一层"]}
+{"signal": "rel_base_in_pkg", "day": "2026-12-09", "seen": 1, "hits": 1, "notes": ["修完 island 误报从 2 条降到 0"]}
+{"signal": "zero_degree_in_denominator", "day": "2026-12-09", "seen": 2, "hits": 2, "notes": ["r_fanout 只遍历邻接表，单中心图永远不越界", "bench 的 fanout_yes 从漏报转通过"]}
+{"signal": "island_exclude_entry", "day": "2026-12-08", "seen": 3, "hits": 3, "notes": ["首扫 16 条里 9 条误报，全是包/入口/测试被当孤岛"]}
+{"signal": "true_assert", "day": "2026-12-09", "seen": 1, "hits": 1, "notes": ["run_selftest.py 里 len(out.evidence) >= 0 恒真"]}

@@ -1,0 +1,4 @@
+{"id":"V-SCORE-SPLIT","kind":"verdict","title":"满分与不合格清单并存，先查计分公式","say":"分数是派生量；和清单不一致时，错的一定是分数，不要信分数","context":"review.py 缺 1 项得 5 分却仍记 fail；根因 score = 5 - len(missing)//2","by":"YG","since":"2026-12-08","status":"active","version":1}
+{"id":"V-SELF-AUDIT","kind":"verdict","title":"扫描器扫自己得出的分不能当证据","say":"判据与被测对象同源时，改完再扫自己一定好看；真值只在坏样本和外部codebase上","context":"review.py 自带 if m == \"review\": continue，自审 34/35","by":"YG","since":"2026-12-08","status":"active","version":1}
+{"id":"V-SILENT-DEATH","kind":"verdict","title":"最该怕的不是报错，是一天没生效且不报错","say":"机制写对了不等于生效；上线前先证明它\"至少生效过一次\"，用样本数/调用计数当证据","context":"regime 权重恒 0.25、动量项恒 0、盘后推次日恒 0，三处都属于同一类","by":"YG","since":"2026-12-09","status":"active","version":1}
+{"id":"V-FULL-SCORE-TRAP","kind":"verdict","title":"一旦以满分为目标，最优策略是改判据不是改代码","say":"分数只能当筛查，判决必须落到具体断言上","context":"review.py 补字段即涨分的实测","by":"YG","since":"2026-12-09","status":"active","version":1}
