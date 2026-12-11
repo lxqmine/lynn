@@ -118,10 +118,20 @@ def _calls(tree):
     return sorted(names)
 
 
-def build(base):
+def build(base, strip=None):
+    """strip: 平铺前缀。
+
+    有些项目所有 .py 都躺在一个非包目录里（scripts/），运行时靠
+    sys.path.insert 互相 import，写的是 `import facts` 而不是
+    `from scripts import facts`。不摘掉这层前缀，模块 id 是
+    `scripts.facts`，边一条都解析不上——图是空的，判据全体静默失效，
+    而报告看起来还很正常（"0 findings"）。宁可在入口显式声明。
+    """
     mods, edges, errors = {}, [], []
     for path in _iter_py(base):
         mid = _modname(base, path)
+        if strip and mid.startswith(strip + "."):
+            mid = mid[len(strip) + 1:]
         try:
             src = open(path, encoding="utf-8").read()
             tree = ast.parse(src)

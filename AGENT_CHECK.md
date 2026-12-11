@@ -97,10 +97,13 @@
 三步，缺一步结论就不成立：
 
 ```
-python facts.py --base <dir> --out facts.json     # 只抽事实，不下判断
-python registry.py --json                        # 拿全部判据规格（含 cannot）
-python registry.py --run --facts facts.json      # 出 findings
+python scripts/audit.py            # 唯一入口：抽事实 + 判定 + 渲染
+python scripts/audit.py --json     # 同样的东西，结构化
+python scripts/registry.py --json  # 判据规格（含 cannot / level）
 ```
+
+不要再分别调 facts.py 与 registry.py --run 走日常流程：两条命令
+两种口径，两次结果不可比。分开调只用于调试判据本身。
 
 读 findings 的规矩：
 

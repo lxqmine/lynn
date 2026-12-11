@@ -1,109 +1,81 @@
-# 检查官（Auditor）
+# AE · 目录索引
 
-一个**能往里合东西**的代码审查角色，不是一套写死的判据。
+> 这一版把仓库从"一堆并列脚本 + 一份大 README"改成**四层**：规格 → 抽取 → 图 → 检查。
+> 每一层只依赖上一层，反向依赖一律视为缺陷（`scripts/check_flow.py` 会查）。
 
-它的立场：软件工程里能机器验的部分（拓扑、契约、生命周期、孤岛）写成谓词；
-验不了的部分（这是不是一个 bug、值得不值得修）留给人和 AI，机器只出候选。
-
----
-
-## 三层
+## 结构
 
 ```
-AGENT_CHECK.md        核心文档：关键词 → 判据，机器可读，由 registry.py 生成
-   ↑ 生成
-scripts/registry.py   注册表：每条判据的规格（问什么 / 保证什么 / 看不见什么 / 有没有样本）
-   ↑ 调用
-scripts/judge.py      实现：谓词 over facts
-   ↑ 输入
-scripts/facts.py      AST 事实层：imports / defs / calls / strings，带行号
+agentic-engineering/
+  README.md                 ← 本文件：唯一入口
+  SPEC/                     ← 规格层（人写，工具不生成）
+    00_ontology.md          ← 本体论：存在什么（E1–E6）
+    01_views.md             ← 五视角的价值表（顶点/边/能保证/看不见）
+    02_graph.md             ← 图的规格：节点粒度、边类型、精度三档、命名
+    03_runtime.md           ← 运行时图：进程、通道、真源
+    04_flow.md              ← 标准化流程（SOP）：从发现到合并
+    05_metrics.md           ← 度量：环/孤岛/扇出/盲点/扇入集中度
+  tools/                    ← 抽取与渲染层（机器执行）
+    scan.py                 ← 抽边（AST + 正则），输出 edges.json
+    render_static.py        ← 静态结构图（internal 边，SVG + DOT）
+    render_runtime.py       ← 运行时图（进程视角，SVG + DOT）
+    build.sh                ← 一条命令跑完：scan → 两张图 → 检查
+  judge/                    ← 判定层（谓词 + 注册表 + 检查器）
+    check_views.py          ← V1–V4（视角完整性）
+    check_flow.py           ← F1–F4（流程合规：SOP 是否被执行）
+    judge.py                ← 既有谓词（未改）
+    registry.py             ← 既有判据注册表（未改）
+  kb/                       ← 经验层（数据，不是代码）
+    tails.jsonl  rules.jsonl  merged.jsonl
+  drafts/  traces/          ← 草稿与运行痕迹
+  out/                      ← 生成物（可删可重建，不进版本控制）
+  archive/                  ← 旧目录（_bad / _rt / docs / scripts 旧件）的替身说明
 ```
 
-判据之外还有一条经验链：
-
-```
-一次观察 --note--> kb/tails.jsonl --攒够--> drafts/ --人填--> kb/rules.jsonl
-                                                      --merge--> kb/merged.jsonl
-```
-
-**规矩不是一次长出来的。** 同一个毛病在五个地方冒头，每次都不够立一条规矩，
-攒到某一天才突然清楚「这是一件事」。`integrate.py` 就是干这个的。
-
----
-
-## 目录
-
-```
-AGENT_CHECK.md      判据总表（生成物，不要手改）
-README.md           本文件
-kb/                 经验：rules 判据 / cases 案例 / verdicts 判词 / tails 观察 / merged 合并
-drafts/             攒够但还没人点头的草稿
-docs/               设计文档（kb.schema / AUDIT_TEMPLATE / SCORE）
-scripts/            全部工具
-traces/             运行轨迹（field.jsonl 实战账 / review_ledger.jsonl 分数账）
-_bad/               坏样本夹具（--guard 用）
-```
-
----
-
-## 日常三个动作
-
-**1. 查一个项目**
+## 三层命令
 
 ```bash
-cd scripts
-python facts.py --base <项目> --out facts.json
-python registry.py --run --facts facts.json      # 出 findings
+# 1. 抽边（对任意目标仓，不限于本仓）
+python tools/scan.py --base F:/workspace/syne2 --out out/edges.json --stats
+
+# 2. 出图
+python tools/render_static.py  --edges out/edges.json --out out/static --focus internal
+python tools/render_runtime.py --edges out/edges.json --out out/runtime
+
+# 3. 检查
+python judge/check_views.py --edges out/edges.json
+python judge/check_flow.py  --repo . --edges out/edges.json
 ```
 
-看到 findings 先看它的 `cannot`。能在 `cannot` 里找到反例，直接否掉。
+`tools/build.sh` 把三条串起来；`--focus internal` 只画仓内模块，外部包折叠成一个节点 `external`。
 
-**2. 记一次观察**（这是它变强的唯一途径）
+## 日常只跑一条
 
 ```bash
-python integrate.py --note <信号名> --hit "在哪见到的"
-python integrate.py --stats                       # 看攒到几分
+python sop.py check     # scan → views → flow → judge → concepts → occasions → bench
 ```
 
-信号名要短、要能重复（`prev_close_snapshot`、`true_assert`），不要写成一句话。
+它给一张表和一句总判定，FAIL 的"下一步最小动作"写在最后面。
+判定有四档，`SKIP` 表示**这次没测**，不是没问题。
 
-**3. 升格与合并**
+两份纸配套：
 
-```bash
-python integrate.py --drafts        # 够格的起草
-# 手填草稿里的 TODO，改成 status=active
-python kb_merge.py --merge          # 合并、查同 id 冲突、查同标题应合并
-```
+- **`SOP.md`** —— 什么时候敲什么命令：开工 / 四类改动走哪个入口 / 改完必做三件 / 一轮结束 / 什么时候停下来问人。
+- **`docs/SELF_AUDIT.md`** —— 这套东西能审到什么程度：四层边界（形状能自查、判据要打折、取舍只给候选、意义不能审），三个结构性缺陷（同源 / 无第三方 / 无时间序列），以及"自审只能证明没坏、证明不了对"。
 
----
+## 与旧版的关系（不是删除，是改口径）
 
-## 判据现在的能力（客观）
+| 旧路径 | 现在 | 说明 |
+| --- | --- | --- |
+| `docs/ONTOLOGY.md` | `SPEC/00_ontology.md` | 内容保留，编号进 SPEC |
+| `docs/VIEWS.md` | `SPEC/01_views.md` | 加了"精度三档"与"跨视角四边" |
+| `scripts/edges.py` | `tools/scan.py` | 逻辑不变，改了位置与名字 |
+| `scripts/check_views.py` | `judge/check_views.py` | 同上 |
+| `AGENT_CHECK.md` | 留在根，但只作**判据总表** | 流程与图都在 SPEC 里 |
+| `_bad/` `_rt/` | `archive/` | 旧草稿不删，移出主视线 |
 
-| 判据 | 级别 | 说明 |
-|---|---|---|
-| `cycle` 环依赖 | 可参考 | 图论，前提是边定义对 |
-| `island` 孤岛 | 可参考 | 已排除包/入口/测试 |
-| `contract_dup` 同名类字段打架 | 可参考 | 真抓到过 `BacktestResult` 撞名 |
-| `file_oversize` 文件过载 | 可参考 | 阈值 800 行 |
-| `fanout` / `god_module` | 仅提示 | 阈值靠人定，会误报 |
-| `articulation` 割点 | 仅提示 | 叶子天然断开，噪声大 |
-| 运行时 / 误判率 | 空白 | 还没有判据 |
+旧的 `docs/`、`scripts/` 两个目录**暂时保留**（本仓 ACL 不允许 shell 移动文件，只能新写），但不再被 README 引用；等能写时一并归档。
 
-样本对 20 个（8 正 12 负）；实战三轮 29 条输出、11 条误报已定位根因。
-**精确率 0.62，只在 mvf 一个项目上验过。** 换项目还准不准，没有证据。
+## 一句话口径
 
----
-
-## 三条禁令
-
-1. **分数不是证据。** 判据和被测对象同源时，分数只能说明"没触发"，不能说明"没问题"。
-2. **别往 word list 里塞项目专名。** 那是在给一个项目写定制脚本，换个项目全是误报。
-3. **改判据必须另有一套判据审。** 否则自迭代的终点是把过不了的检查删掉。
-
----
-
-## 版本管理
-
-每次扫完一个项目、每记一次观察，都落盘（`traces/`、`kb/`），随 git 一起走。
-这样别人拿到仓库，看到的不只是"现在有什么判据"，还有"这些判据是怎么长出来的、
-哪条被证伪过、哪条还在等次数"。
+**图不是给人看的，是给检查器看的。** 每一条边都必须带 `view`、带 `evidence`、带精度档（A/B/C）；画不出来的边进 `blind_spots`，比例超过 5% 就判定"这张图不能用"，而不是"代码不重要"。
