@@ -1,0 +1,52 @@
+{
+ "name": "ih-philosophy-kit",
+ "version": "1.0.0",
+ "built_at": "2026-12-13T12:33:27.856Z",
+ "files": [
+  {
+   "name": "BRANCHES.md",
+   "bytes": 5859,
+   "sha256": "b3d2368a44038262"
+  },
+  {
+   "name": "CORE.md",
+   "bytes": 3521,
+   "sha256": "57cf098e5e906d1f"
+  },
+  {
+   "name": "GLOSSARY.md",
+   "bytes": 3012,
+   "sha256": "de14aec14ade035b"
+  },
+  {
+   "name": "MAP.md",
+   "bytes": 3576,
+   "sha256": "2125df1ff404d309"
+  },
+  {
+   "name": "README.md",
+   "bytes": 1801,
+   "sha256": "7173269239fa30c6"
+  },
+  {
+   "name": "REFS.md",
+   "bytes": 3135,
+   "sha256": "bc31125b367dddf3"
+  },
+  {
+   "name": "SOP.md",
+   "bytes": 3646,
+   "sha256": "0162429c114946da"
+  },
+  {
+   "name": "topology.html",
+   "bytes": 7795,
+   "sha256": "2b250593910a50b4"
+  },
+  {
+   "name": "topology.png",
+   "bytes": 172376,
+   "sha256": "e5a2bbac8d0deff6"
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><title>IH 拓扑</title>
+<style>
+  :root{--ink:#17181c;--sub:#6b7280;--line:#d8dbe2;--bg:#f7f8fa;--acc:#1f6feb;--warm:#b45309}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);font:14.5px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink)}
+  .wrap{width:1500px;padding:28px 32px 26px}
+  h1{font:600 22px/1.3 inherit;margin:0 0 2px}
+  .sub{color:var(--sub);font-size:13px;margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:1fr 1.15fr 1fr;grid-template-rows:auto auto auto;gap:14px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .card h3{margin:0 0 9px;font:600 15px/1.4 inherit;display:flex;align-items:baseline;gap:8px}
+  .card h3 em{font-style:normal;color:var(--sub);font-weight:400;font-size:12px}
+  .chip{display:inline-block;margin:0 7px 7px 0;padding:4px 10px;border:1px solid var(--line);border-radius:999px;font-size:13.5px;background:#fcfcfd}
+  .chip b{font-weight:600}
+  .ref{color:#9aa1ab;font-size:11px;margin-left:2px}
+  .center{grid-column:2;grid-row:2;background:#0f1115;color:#eef1f6;border-color:#0f1115;padding:16px 18px}
+  .center h3{color:#fff;font-size:15px}
+  .center .big{font:600 23px/1.35 inherit;margin:6px 0 10px}
+  .center .k{color:#9aa4b2;font-size:13px;margin-top:2px}
+  .center .k b{color:#fff;font-weight:600}
+  .top{grid-column:2;grid-row:1}
+  .left{grid-column:1;grid-row:2}
+  .right{grid-column:3;grid-row:2}
+  .bottom{grid-column:2;grid-row:3}
+  .edge{grid-column:1 / span 3;margin-top:2px}
+  .arrow{color:var(--acc);font-size:12px;margin-left:6px}
+  .warm{color:var(--warm)}
+  .legend{margin-top:14px;color:var(--sub);font-size:12px}
+  .legend b{color:var(--ink)}
+</style></head><body><div class="wrap">
+<h1>IH 为中心 · 哲学概念拓扑</h1>
+<div class="sub">中心是动作，外面全部由动作逼出／读出来。每格标 ref：<span class="ref">哲学</span>=<code>哲学_大师日记观点_v1.md</code> 行号，<span class="ref">框架</span>=<code>01-IH统一框架.md</code>，<span class="ref">c04</span>=<code>ih-rel/concepts/04</code></div>
+
+<div class="grid">
+  <div class="card top">
+    <h3>内环 · 判据三条 <em>动作能被做第二次的最低条件</em></h3>
+    <span class="chip"><b>不伪造结果</b><span class="ref">框架:87</span></span>
+    <span class="chip"><b>状态变更有迹</b><span class="ref">框架:88</span></span>
+    <span class="chip"><b>对外动作有确认边界</b><span class="ref">框架:89</span></span>
+    <span class="chip">结构层可用到极致：时点/顺序/详略/编排<span class="ref">框架:91</span></span>
+    <div class="arrow">▼ 由中心逼出，不是道德</div>
+  </div>
+
+  <div class="card left">
+    <h3>外环 B · 本体读数 <em>不是前提，是沉淀（历史层）</em></h3>
+    <span class="chip"><b>环</b>最小稳定环才是你<span class="ref">哲学:7</span></span>
+    <span class="chip"><b>方生方死</b>稳定行为 vs 连续更新<span class="ref">哲学:92</span></span>
+    <span class="chip"><b>稀疏·绵密·周期</b><span class="ref">哲学:35</span></span>
+    <span class="chip"><b>三轴</b>我＝边际的边际<span class="ref">哲学:72</span></span>
+    <span class="chip"><b>不变量</b>局限性反激灵活性<span class="ref">哲学:90</span></span>
+    <span class="chip"><b>生成顺序</b>无→判别→定义→行为→垃圾堆<span class="ref">哲学:9</span></span>
+    <span class="chip"><b>代价/budget</b>有代价的宁可<span class="ref">哲学:11</span></span>
+    <span class="chip warm"><b>类比层</b>幂零元<span class="ref">c04</span>／素理想与稠密点集<span class="ref">c05</span></span>
+    <div class="arrow">▶ 读数朝中心回</div>
+  </div>
+
+  <div class="center">
+    <h3>中心 · IH <em>结构与运行时之间那一下</em><span class="ref" style="color:#7c8595">哲学:229</span></h3>
+    <div class="big">下探 → 收回 → 修正</div>
+    <div class="k">验收：<b>回来的速度</b>，不是想得深<span class="ref" style="color:#7c8595">框架:40</span></div>
+    <div class="k">前提：<b>前期积累 + 足够的训练性</b><span class="ref" style="color:#7c8595">哲学:100</span></div>
+    <div class="k">失败三态：<b>只探不收 · 只收不探 · 探了收不回</b><span class="ref" style="color:#7c8595">框架:36-38</span></div>
+    <div class="k">终止：<b>边际收益收窄</b><span class="ref" style="color:#7c8595">哲学:90</span></div>
+    <div class="k" style="margin-top:10px;border-top:1px solid #2a2f3a;padding-top:8px">I 主 H 用：生成权归 I／显形权归 H／定价权归 H<span class="ref" style="color:#7c8595">框架:56-64</span></div>
+  </div>
+
+  <div class="card right">
+    <h3>外环 C · 人与场 <em>读数落在别人身上是什么价</em></h3>
+    <span class="chip"><b>两本账</b>自账/场账<span class="ref">c01</span></span>
+    <span class="chip"><b>可携带性</b>截面走、价格留<span class="ref">c02</span></span>
+    <span class="chip"><b>难受发生器</b>两把尺子<span class="ref">c03</span></span>
+    <span class="chip"><b>复合率</b>态射能否复合<span class="ref">c06</span></span>
+    <span class="chip"><b>定价不在场</b>你只留代理<span class="ref">c10</span></span>
+    <span class="chip"><b>祈求性暴露</b>只审报价点<span class="ref">c08</span></span>
+    <span class="chip"><b>显示层三档</b>存在/专业/非对称<span class="ref">c09</span></span>
+    <span class="chip"><b>冻结判据</b>事前写停止线<span class="ref">c07</span></span>
+    <span class="chip"><b>拒绝的拒绝</b>拒绝因果这个形式<span class="ref">哲学:78</span></span>
+    <span class="chip"><b>权限只在必要事件开启</b><span class="ref">哲学:26</span></span>
+    <span class="chip"><b>多套一层</b><span class="ref">哲学:28</span></span>
+    <div class="arrow">◀ 读数朝中心回</div>
+  </div>
+
+  <div class="card bottom">
+    <h3>外环 D · 时间 <em>痕迹留不留得住</em></h3>
+    <span class="chip"><b>三态判决</b>做/缓/不做，判官先被测<span class="ref">框架:75-83</span></span>
+    <span class="chip"><b>迭代三态</b>微调/重设计/推倒重来<span class="ref">哲学:86</span></span>
+    <span class="chip"><b>半年耗散 · 转岗交接 · 想法流 · 走偏</b><span class="ref">cases 01-05</span></span>
+    <span class="chip"><b>tracer</b>记 message 参考了什么<span class="ref">哲学:114</span></span>
+    <div class="arrow">▲ 痕迹朝中心回</div>
+  </div>
+
+  <div class="card edge">
+    <h3>边缘 · 失败 / 工程 / 悬空 / 我不同意</h3>
+    <span class="chip"><b>失败三态</b>（同上，全部是“收回没做完就当完了”）</span>
+    <span class="chip"><b>工程四件</b>上下文污染 · compaction 重读 · 权限全给 agent · skill 像多态<span class="ref">哲学:114-118</span></span>
+    <span class="chip"><b>悬空四处</b>一秒未成判据 · I↔H 转换未写 · 重来成败不齐 · 第二局限只到“拒绝的拒绝”<span class="ref">哲学:122-127</span></span>
+    <span class="chip warm"><b>我异两处</b>不可证伪可作结构不可作判据 · 抽象深度当结论错（缺回程）<span class="ref">哲学:60 / 66</span></span>
+    <span class="chip"><b>最新口径</b>结构＝因子 · 运行时＝运行状态结合 · IH＝两者之间那一下<span class="ref">哲学:229-235</span></span>
+  </div>
+</div>
+
+<div class="legend">
+  <b>读法</b>：箭头只朝外——中心不依赖外环；外环是中心的读数与前提。<span class="warm">橙色</span>＝非原文（类比层或我的推论），其余带 ref 的是原话。ver 2026-12-13
+</div>
+</div></body></html>
